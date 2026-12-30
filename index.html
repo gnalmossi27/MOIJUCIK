@@ -127,7 +127,11 @@ let lastPriceUpdate = 0;
 const money=n=>Math.round(n||0).toLocaleString("ko-KR")+"원";
 const userRef=()=>doc(db,"mojusik_users",user.uid);
 
-window.startGame=async()=>{
+window.startGame=async()=>{if(priceTimer===null){
+  priceTimer=setInterval(()=>{
+    changeStockPrices();
+  },10000);
+}
  const nickname=document.getElementById("nickname").value.trim();
  const message=document.getElementById("loginMessage");
  if(!nickname){message.textContent="닉네임을 입력해주세요.";return;}
