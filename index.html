@@ -142,6 +142,11 @@ window.startGame=async()=>{
    await updateDoc(ref,{nickname});
   }else{
    await setDoc(ref,{
+    if(priceTimer===null){
+  priceTimer=setInterval(()=>{
+    changeStockPrices();
+  },10000);
+}
     nickname,cash:10000000,totalAsset:10000000,
     portfolio:{},tradeCount:0,createdAt:serverTimestamp()
    });
@@ -279,6 +284,41 @@ async function loadRanking(){
   rows.map((x,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(x.nickname)}</td><td>${money(x.totalAsset)}</td></tr>`).join("")+
   "</table>";
  }catch(e){area.textContent="순위 조회 실패: "+e.message;}
+}
+ async function changeStockPrices(){
+  if(isPriceUpdating || !user || stocks.length===0) return;
+
+  isPriceUpdating=true;
+
+  try{
+    for(const stock of stocks){
+      const direction=Math.random()<0.5 ? -1 : 1;
+      const rate=0.01+Math.random()*0.02;
+
+      const oldPrice=stock.price;
+      const newPrice=Math.max(
+        100,
+        Math.round(oldPrice*(1+direction*rate))
+      );
+
+      await updateDoc(
+        doc(db,"stocks",stock.id),
+        {
+          price:newPrice,
+          change:newPrice-oldPrice
+        }
+      );
+    }
+
+    await loadStocks();
+    await loadUser();
+    render();
+
+  }catch(error){
+    console.error("주가 변경 실패:",error);
+  }finally{
+    isPriceUpdating=false;
+  }
 }
 </script>
 </body>
