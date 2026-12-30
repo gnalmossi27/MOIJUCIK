@@ -120,7 +120,10 @@ let user=null;
 let userData=null;
 let stocks=[];
 let selectedStock=null;
-
+let priceTimer = null;
+let isPriceUpdating = false;
+let lastPriceUpdate = 0;
+ 
 const money=n=>Math.round(n||0).toLocaleString("ko-KR")+"원";
 const userRef=()=>doc(db,"mojusik_users",user.uid);
 
