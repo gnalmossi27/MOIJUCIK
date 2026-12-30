@@ -1,329 +1,1271 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MOJUSIK - 모의주식</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5fa;color:#263449;font-family:Arial,sans-serif}
-header{background:#173d70;color:white;padding:22px;text-align:center}
-header h1{margin:0;font-size:28px}
-header p{margin:7px 0 0;color:#d9e7ff}
-main{max-width:950px;margin:24px auto;padding:0 15px}
-.card{background:white;padding:20px;border-radius:14px;margin-bottom:16px;box-shadow:0 3px 12px #0000000d}
-input,button{font-size:16px;padding:12px;border-radius:8px}
-input{border:1px solid #ccd5e2;width:100%;margin:8px 0}
-button{border:0;background:#2364ad;color:white;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-button.secondary{background:#64748b}
-button.sell{background:#d9534f}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-nav button{flex:1;min-width:100px}
-.hidden{display:none}
-.stock{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e8edf3;padding:14px 0}
-.stock:last-child{border:0}
-.stock small{display:block;color:#718096;margin-top:5px}
-.price{font-weight:bold;text-align:right}
-.green{color:#15945b}
-.red{color:#d9534f}
-.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat div{background:#f2f6fc;padding:14px;border-radius:10px}
-.stat strong{display:block;margin-top:8px;font-size:18px}
-table{width:100%;border-collapse:collapse}
-td,th{padding:11px 6px;border-bottom:1px solid #e8edf3;text-align:left}
-.notice{color:#64748b;font-size:13px;line-height:1.6}
-@media(max-width:600px){.stat{grid-template-columns:1fr}.stock{font-size:14px}}
+
+body{
+  margin:0;
+  background:#f2f5fa;
+  color:#263449;
+  font-family:Arial,sans-serif;
+}
+
+header{
+  background:#173d70;
+  color:white;
+  padding:22px;
+  text-align:center;
+}
+
+header h1{
+  margin:0;
+  font-size:28px;
+}
+
+header p{
+  margin:7px 0 0;
+  color:#d9e7ff;
+}
+
+main{
+  max-width:950px;
+  margin:24px auto;
+  padding:0 15px;
+}
+
+.card{
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  margin-bottom:16px;
+  box-shadow:0 3px 12px #0000000d;
+}
+
+input,button{
+  font-size:16px;
+  padding:12px;
+  border-radius:8px;
+}
+
+input{
+  border:1px solid #ccd5e2;
+  width:100%;
+  margin:8px 0;
+}
+
+button{
+  border:0;
+  background:#2364ad;
+  color:white;
+  cursor:pointer;
+}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+button.secondary{
+  background:#64748b;
+}
+
+button.sell{
+  background:#d9534f;
+}
+
+nav{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:15px;
+}
+
+nav button{
+  flex:1;
+  min-width:100px;
+}
+
+.hidden{
+  display:none;
+}
+
+.stock{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid #e8edf3;
+  padding:14px 0;
+}
+
+.stock:last-child{
+  border:0;
+}
+
+.stock small{
+  display:block;
+  color:#718096;
+  margin-top:5px;
+}
+
+.price{
+  font-weight:bold;
+  text-align:right;
+  white-space:nowrap;
+}
+
+.green{
+  color:#15945b;
+}
+
+.red{
+  color:#d9534f;
+}
+
+.stat{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.stat div{
+  background:#f2f6fc;
+  padding:14px;
+  border-radius:10px;
+}
+
+.stat strong{
+  display:block;
+  margin-top:8px;
+  font-size:18px;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+td,th{
+  padding:11px 6px;
+  border-bottom:1px solid #e8edf3;
+  text-align:left;
+}
+
+.notice{
+  color:#64748b;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.status{
+  background:#eef5ff;
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:12px;
+  font-size:13px;
+  color:#315b8c;
+}
+
+@media(max-width:600px){
+  .stat{
+    grid-template-columns:1fr;
+  }
+
+  .stock{
+    font-size:14px;
+  }
+
+  table{
+    font-size:13px;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>MOJUSIK</h1>
-<p>가상 자금으로 즐기는 모의주식 게임</p>
+  <h1>MOJUSIK</h1>
+  <p>가상 자금으로 즐기는 모의주식 게임</p>
 </header>
 
 <main>
+
+<!-- 로그인 화면 -->
 <section id="login" class="card">
-<h2>게임 시작</h2>
-<p>닉네임을 입력하고 게임에 참여하세요.</p>
-<input id="nickname" maxlength="12" placeholder="닉네임 입력">
-<button id="loginBtn" onclick="startGame()">게임 시작하기</button>
-<p id="loginMessage" class="notice"></p>
+
+  <h2>게임 시작</h2>
+  <p>닉네임을 입력하고 게임에 참여하세요.</p>
+
+  <input
+    id="nickname"
+    maxlength="12"
+    placeholder="닉네임 입력"
+  >
+
+  <button id="loginBtn" onclick="startGame()">
+    게임 시작하기
+  </button>
+
+  <p id="loginMessage" class="notice"></p>
+
 </section>
 
+
+<!-- 게임 화면 -->
 <section id="game" class="hidden">
-<div class="card">
-<h2 id="welcome">안녕하세요!</h2>
-<div class="stat">
-<div>보유 현금<strong id="cash">-</strong></div>
-<div>주식 평가액<strong id="stockValue">-</strong></div>
-<div>총자산<strong id="totalAsset">-</strong></div>
-</div>
-</div>
 
-<nav>
-<button onclick="showPage('market')">주식 시장</button>
-<button onclick="showPage('portfolio')">내 자산</button>
-<button onclick="showPage('ranking')">전체 순위</button>
-</nav>
+  <div class="card">
 
-<section id="market" class="card">
-<h2>주식 시장</h2>
-<div id="stockList">종목을 불러오는 중...</div>
+    <h2 id="welcome">안녕하세요!</h2>
+
+    <div class="stat">
+
+      <div>
+        보유 현금
+        <strong id="cash">-</strong>
+      </div>
+
+      <div>
+        주식 평가액
+        <strong id="stockValue">-</strong>
+      </div>
+
+      <div>
+        총자산
+        <strong id="totalAsset">-</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="status" id="priceStatus">
+    주가 정보를 불러오는 중...
+  </div>
+
+
+  <nav>
+    <button onclick="showPage('market')">주식 시장</button>
+    <button onclick="showPage('portfolio')">내 자산</button>
+    <button onclick="showPage('ranking')">전체 순위</button>
+  </nav>
+
+
+  <!-- 주식 시장 -->
+  <section id="market" class="card">
+
+    <h2>주식 시장</h2>
+
+    <div id="stockList">
+      종목을 불러오는 중...
+    </div>
+
+  </section>
+
+
+  <!-- 내 자산 -->
+  <section id="portfolio" class="card hidden">
+
+    <h2>내 보유 종목</h2>
+
+    <div id="portfolioList"></div>
+
+  </section>
+
+
+  <!-- 전체 순위 -->
+  <section id="ranking" class="card hidden">
+
+    <h2>자산 순위</h2>
+
+    <div id="rankingList">
+      순위를 불러오는 중...
+    </div>
+
+    <button
+      class="secondary"
+      onclick="loadRanking()"
+      style="margin-top:12px"
+    >
+      순위 새로고침
+    </button>
+
+  </section>
+
+
+  <!-- 거래 화면 -->
+  <section id="trade" class="card hidden">
+
+    <h2 id="tradeTitle">주식 거래</h2>
+
+    <p id="tradePrice"></p>
+
+    <label>거래 수량</label>
+
+    <input
+      id="quantity"
+      type="number"
+      min="1"
+      step="1"
+      value="1"
+    >
+
+    <div style="display:flex;gap:10px">
+
+      <button
+        style="flex:1"
+        onclick="buyStock()"
+      >
+        매수
+      </button>
+
+      <button
+        class="sell"
+        style="flex:1"
+        onclick="sellStock()"
+      >
+        매도
+      </button>
+
+    </div>
+
+    <button
+      class="secondary"
+      style="margin-top:12px"
+      onclick="showPage('market')"
+    >
+      돌아가기
+    </button>
+
+    <p id="tradeMessage" class="notice"></p>
+
+  </section>
+
 </section>
 
-<section id="portfolio" class="card hidden">
-<h2>내 보유 종목</h2>
-<div id="portfolioList"></div>
-</section>
-
-<section id="ranking" class="card hidden">
-<h2>자산 순위</h2>
-<div id="rankingList">순위를 불러오는 중...</div>
-</section>
-
-<section id="trade" class="card hidden">
-<h2 id="tradeTitle">주식 거래</h2>
-<p id="tradePrice"></p>
-<label>거래 수량</label>
-<input id="quantity" type="number" min="1" step="1" value="1">
-<div style="display:flex;gap:10px">
-<button style="flex:1" onclick="buyStock()">매수</button>
-<button class="sell" style="flex:1" onclick="sellStock()">매도</button>
-</div>
-<button class="secondary" style="margin-top:12px" onclick="showPage('market')">돌아가기</button>
-<p id="tradeMessage" class="notice"></p>
-</section>
-</section>
 </main>
 
+
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,collection,getDocs,updateDoc,runTransaction,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyAU4LUnpMBm3BVLmbaurnLv78KgJPu3NWw",
- authDomain:"shw-dobak.firebaseapp.com",
- projectId:"shw-dobak",
- storageBucket:"shw-dobak.firebasestorage.app",
- messagingSenderId:"595982448293",
- appId:"1:595982448293:web:d22b0f7ead271b4e077f4c",
- measurementId:"G-XFZB5SHL8S"
+// ======================================
+// 1. Firebase 연결
+// ======================================
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+  getAuth,
+  signInAnonymously,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  collection,
+  getDocs,
+  updateDoc,
+  runTransaction,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+
+const firebaseConfig = {
+
+  apiKey: "AIzaSyAU4LUnpMBm3BVLmbaurnLv78KgJPu3NWw",
+
+  authDomain: "shw-dobak.firebaseapp.com",
+
+  projectId: "shw-dobak",
+
+  storageBucket: "shw-dobak.firebasestorage.app",
+
+  messagingSenderId: "595982448293",
+
+  appId: "1:595982448293:web:d22b0f7ead271b4e077f4c",
+
+  measurementId: "G-XFZB5SHL8S"
+
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
 
-let user=null;
-let userData=null;
-let stocks=[];
-let selectedStock=null;
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+
+// ======================================
+// 2. 게임 변수
+// ======================================
+
+let user = null;
+
+let userData = null;
+
+let stocks = [];
+
+let selectedStock = null;
+
 let priceTimer = null;
+
 let isPriceUpdating = false;
-let lastPriceUpdate = 0;
- 
-const money=n=>Math.round(n||0).toLocaleString("ko-KR")+"원";
-const userRef=()=>doc(db,"mojusik_users",user.uid);
 
-window.startGame=async()=>{if(priceTimer===null){
-  priceTimer=setInterval(()=>{
-    changeStockPrices();
-  },10000);
-}
- const nickname=document.getElementById("nickname").value.trim();
- const message=document.getElementById("loginMessage");
- if(!nickname){message.textContent="닉네임을 입력해주세요.";return;}
- if(nickname.length>12){message.textContent="닉네임은 12자 이하로 입력해주세요.";return;}
- document.getElementById("loginBtn").disabled=true;
- message.textContent="로그인 중...";
- try{
-  if(!user) await signInAnonymously(auth);
-  const ref=userRef();
-  const snap=await getDoc(ref);
-  if(snap.exists()){
-   await updateDoc(ref,{nickname});
-  }else{
-   await setDoc(ref,{
-    if(priceTimer===null){
-  priceTimer=setInterval(()=>{
-    changeStockPrices();
-  },10000);
-}
-    nickname,cash:10000000,totalAsset:10000000,
-    portfolio:{},tradeCount:0,createdAt:serverTimestamp()
-   });
-  }
-  await loadUser();
-  await loadStocks();
-  document.getElementById("login").classList.add("hidden");
-  document.getElementById("game").classList.remove("hidden");
-  document.getElementById("welcome").textContent=nickname+"님, 환영합니다!";
-  render();
- }catch(e){
-  message.textContent="로그인 실패: "+e.message;
-  document.getElementById("loginBtn").disabled=false;
- }
-};
 
-onAuthStateChanged(auth,async u=>{
- user=u;
+// Firebase 로그인 상태가 준비될 때까지 기다림
+const authReady = new Promise(resolve => {
+
+  onAuthStateChanged(auth, currentUser => {
+
+    user = currentUser;
+
+    resolve(currentUser);
+
+  });
+
 });
 
-async function loadUser(){
- const snap=await getDoc(userRef());
- if(!snap.exists())throw new Error("사용자 정보가 없습니다.");
- userData=snap.data();
-}
 
-async function loadStocks(){
- const snap=await getDocs(collection(db,"stocks"));
- stocks=snap.docs.map(d=>({id:d.id,...d.data()}));
- stocks.sort((a,b)=>a.name.localeCompare(b.name,"ko"));
-}
+// ======================================
+// 3. 공통 함수
+// ======================================
 
-function assetValue(){
- return stocks.reduce((sum,s)=>{
-  return sum+(userData.portfolio?.[s.id]||0)*s.price;
- },0);
-}
+const money = n => {
 
-function render(){
- const value=assetValue();
- const total=userData.cash+value;
- document.getElementById("cash").textContent=money(userData.cash);
- document.getElementById("stockValue").textContent=money(value);
- document.getElementById("totalAsset").textContent=money(total);
+  return Math.round(n || 0).toLocaleString("ko-KR") + "원";
 
- document.getElementById("stockList").innerHTML=stocks.map(s=>`
- <div class="stock">
-  <div><b>${escapeHTML(s.name)}</b><small>${escapeHTML(s.sector||"")}</small></div>
-  <div class="price">${money(s.price)}<br>
-  <button onclick="openTrade('${s.id}')">거래하기</button></div>
- </div>`).join("");
-
- const holdings=stocks.filter(s=>(userData.portfolio?.[s.id]||0)>0);
- document.getElementById("portfolioList").innerHTML=holdings.length?
- holdings.map(s=>`<div class="stock">
- <div><b>${escapeHTML(s.name)}</b><small>${userData.portfolio[s.id]}주 보유</small></div>
- <b>${money(userData.portfolio[s.id]*s.price)}</b>
- </div>`).join(""):"아직 보유한 종목이 없습니다.";
-}
-
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-
-window.showPage=id=>{
- ["market","portfolio","ranking","trade"].forEach(p=>
- document.getElementById(p).classList.toggle("hidden",p!==id));
- if(id==="ranking")loadRanking();
 };
 
-window.openTrade=id=>{
- selectedStock=stocks.find(s=>s.id===id);
- if(!selectedStock)return;
- document.getElementById("tradeTitle").textContent=selectedStock.name;
- document.getElementById("tradePrice").textContent="현재 가격: "+money(selectedStock.price);
- document.getElementById("quantity").value=1;
- document.getElementById("tradeMessage").textContent="";
- showPage("trade");
+
+const userRef = () => {
+
+  return doc(db, "mojusik_users", user.uid);
+
 };
 
-async function trade(type){
- const qty=Number(document.getElementById("quantity").value);
- const message=document.getElementById("tradeMessage");
- if(!Number.isSafeInteger(qty)||qty<=0||qty>1000000){
-  message.textContent="올바른 수량을 입력해주세요.";return;
- }
- if(!selectedStock)return;
- const stock=selectedStock;
- const ref=userRef();
- const cost=qty*stock.price;
- try{
-  await runTransaction(db,async tx=>{
-   const snap=await tx.get(ref);
-   if(!snap.exists())throw new Error("사용자 정보가 없습니다.");
-   const data=snap.data();
-   const portfolio={...(data.portfolio||{})};
-   const owned=portfolio[stock.id]||0;
-   let cash=data.cash;
-   if(type==="buy"){
-    if(cash<cost)throw new Error("보유 현금이 부족합니다.");
-    cash-=cost;
-    portfolio[stock.id]=owned+qty;
-   }else{
-    if(owned<qty)throw new Error("보유 주식 수량이 부족합니다.");
-    cash+=cost;
-    portfolio[stock.id]=owned-qty;
-    if(portfolio[stock.id]===0)delete portfolio[stock.id];
-   }
-   const value=stocks.reduce((sum,s)=>
-    sum+(portfolio[s.id]||0)*s.price,0);
-   tx.update(ref,{
-    cash,portfolio,totalAsset:cash+value,
-    tradeCount:(data.tradeCount||0)+1
-   });
-  });
-  await loadUser();
-  render();
-  message.textContent=type==="buy"?"매수가 완료되었습니다.":"매도가 완료되었습니다.";
- }catch(e){message.textContent="거래 실패: "+e.message;}
+
+function escapeHTML(value){
+
+  return String(value).replace(/[&<>"']/g, c => ({
+
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+
+  }[c]));
+
 }
 
-window.buyStock=()=>trade("buy");
-window.sellStock=()=>trade("sell");
 
-async function loadRanking(){
- const area=document.getElementById("rankingList");
- area.textContent="불러오는 중...";
- try{
-  const snap=await getDocs(collection(db,"mojusik_users"));
-  const rows=snap.docs.map(d=>{
-   const x=d.data();
-   return {nickname:x.nickname||"이름 없음",totalAsset:x.totalAsset||x.cash||0};
-  }).sort((a,b)=>b.totalAsset-a.totalAsset);
-  area.innerHTML="<table><tr><th>순위</th><th>닉네임</th><th>총자산</th></tr>"+
-  rows.map((x,i)=>`<tr><td>${i+1}</td><td>${escapeHTML(x.nickname)}</td><td>${money(x.totalAsset)}</td></tr>`).join("")+
-  "</table>";
- }catch(e){area.textContent="순위 조회 실패: "+e.message;}
-}
- async function changeStockPrices(){
-  if(isPriceUpdating || !user || stocks.length===0) return;
+// ======================================
+// 4. 게임 시작 및 로그인
+// ======================================
 
-  isPriceUpdating=true;
+window.startGame = async () => {
+
+  const nickname = document
+    .getElementById("nickname")
+    .value
+    .trim();
+
+  const message = document.getElementById("loginMessage");
+
+  const loginBtn = document.getElementById("loginBtn");
+
+
+  if(!nickname){
+
+    message.textContent = "닉네임을 입력해주세요.";
+
+    return;
+
+  }
+
+
+  if(nickname.length > 12){
+
+    message.textContent = "닉네임은 12자 이하로 입력해주세요.";
+
+    return;
+
+  }
+
+
+  loginBtn.disabled = true;
+
+  message.textContent = "로그인 중...";
+
 
   try{
-    for(const stock of stocks){
-      const direction=Math.random()<0.5 ? -1 : 1;
-      const rate=0.01+Math.random()*0.02;
 
-      const oldPrice=stock.price;
-      const newPrice=Math.max(
-        100,
-        Math.round(oldPrice*(1+direction*rate))
-      );
+    user = await authReady;
 
-      await updateDoc(
-        doc(db,"stocks",stock.id),
-        {
-          price:newPrice,
-          change:newPrice-oldPrice
-        }
-      );
+    if(!user){
+
+      const credential = await signInAnonymously(auth);
+
+      user = credential.user;
+
     }
 
-    await loadStocks();
+
+    const ref = userRef();
+
+    const snap = await getDoc(ref);
+
+
+    if(snap.exists()){
+
+      await updateDoc(ref, {
+
+        nickname: nickname
+
+      });
+
+    }else{
+
+      await setDoc(ref, {
+
+        nickname: nickname,
+
+        cash: 10000000,
+
+        totalAsset: 10000000,
+
+        portfolio: {},
+
+        tradeCount: 0,
+
+        createdAt: serverTimestamp()
+
+      });
+
+    }
+
+
     await loadUser();
+
+    await loadStocks();
+
+
+    document
+      .getElementById("login")
+      .classList.add("hidden");
+
+    document
+      .getElementById("game")
+      .classList.remove("hidden");
+
+
+    document.getElementById("welcome").textContent =
+      nickname + "님, 환영합니다!";
+
+
     render();
 
+
+    // 10초마다 주가 변경
+    if(priceTimer === null){
+
+      priceTimer = setInterval(() => {
+
+        changeStockPrices();
+
+      }, 10000);
+
+    }
+
+
+    document.getElementById("priceStatus").textContent =
+      "주가가 10초마다 자동으로 변동합니다.";
+
+
+    message.textContent = "로그인 성공!";
+
+
   }catch(error){
-    console.error("주가 변경 실패:",error);
-  }finally{
-    isPriceUpdating=false;
+
+    console.error(error);
+
+    message.textContent =
+      "로그인 실패: " + error.message;
+
+    loginBtn.disabled = false;
+
   }
+
+};
+
+
+// ======================================
+// 5. 사용자 정보 불러오기
+// ======================================
+
+async function loadUser(){
+
+  const snap = await getDoc(userRef());
+
+  if(!snap.exists()){
+
+    throw new Error("사용자 정보가 없습니다.");
+
+  }
+
+  userData = snap.data();
+
 }
+
+
+// ======================================
+// 6. 주식 종목 불러오기
+// ======================================
+
+async function loadStocks(){
+
+  const snap = await getDocs(
+    collection(db, "stocks")
+  );
+
+
+  stocks = snap.docs.map(d => ({
+
+    id: d.id,
+
+    ...d.data()
+
+  }));
+
+
+  stocks.sort((a,b) => {
+
+    return a.name.localeCompare(b.name, "ko");
+
+  });
+
+}
+
+
+// ======================================
+// 7. 보유 주식 평가액 계산
+// ======================================
+
+function assetValue(){
+
+  return stocks.reduce((sum, stock) => {
+
+    const quantity =
+      userData.portfolio?.[stock.id] || 0;
+
+    return sum + quantity * stock.price;
+
+  }, 0);
+
+}
+
+
+// ======================================
+// 8. 화면 표시
+// ======================================
+
+function render(){
+
+  if(!userData) return;
+
+
+  const value = assetValue();
+
+  const total = userData.cash + value;
+
+
+  document.getElementById("cash").textContent =
+    money(userData.cash);
+
+
+  document.getElementById("stockValue").textContent =
+    money(value);
+
+
+  document.getElementById("totalAsset").textContent =
+    money(total);
+
+
+  // 주식 시장 표시
+  document.getElementById("stockList").innerHTML =
+    stocks.map(stock => {
+
+      const change = stock.change || 0;
+
+      const color =
+        change > 0 ? "green" :
+        change < 0 ? "red" : "";
+
+
+      const sign =
+        change > 0 ? "+" : "";
+
+
+      return `
+
+        <div class="stock">
+
+          <div>
+
+            <b>${escapeHTML(stock.name)}</b>
+
+            <small>
+              ${escapeHTML(stock.sector || "")}
+            </small>
+
+          </div>
+
+          <div class="price">
+
+            ${money(stock.price)}
+
+            <small class="${color}">
+              ${sign}${money(change)}
+            </small>
+
+            <button
+              onclick="openTrade('${escapeHTML(stock.id)}')"
+            >
+              거래하기
+            </button>
+
+          </div>
+
+        </div>
+
+      `;
+
+    }).join("");
+
+
+  // 보유 종목 표시
+  const holdings = stocks.filter(stock => {
+
+    return (userData.portfolio?.[stock.id] || 0) > 0;
+
+  });
+
+
+  document.getElementById("portfolioList").innerHTML =
+
+    holdings.length
+
+      ? holdings.map(stock => `
+
+          <div class="stock">
+
+            <div>
+
+              <b>${escapeHTML(stock.name)}</b>
+
+              <small>
+                ${userData.portfolio[stock.id]}주 보유
+              </small>
+
+            </div>
+
+            <b>
+              ${money(
+                userData.portfolio[stock.id] * stock.price
+              )}
+            </b>
+
+          </div>
+
+        `).join("")
+
+      : "아직 보유한 종목이 없습니다.";
+
+
+  // 거래 화면 가격도 갱신
+  if(selectedStock){
+
+    const latest = stocks.find(s => s.id === selectedStock.id);
+
+    if(latest){
+
+      selectedStock = latest;
+
+      document.getElementById("tradePrice").textContent =
+        "현재 가격: " + money(latest.price);
+
+    }
+
+  }
+
+}
+
+
+// ======================================
+// 9. 페이지 이동
+// ======================================
+
+window.showPage = id => {
+
+  ["market", "portfolio", "ranking", "trade"].forEach(page => {
+
+    document
+      .getElementById(page)
+      .classList.toggle("hidden", page !== id);
+
+  });
+
+
+  if(id === "ranking"){
+
+    loadRanking();
+
+  }
+
+};
+
+
+// ======================================
+// 10. 거래 화면 열기
+// ======================================
+
+window.openTrade = id => {
+
+  selectedStock = stocks.find(stock => stock.id === id);
+
+  if(!selectedStock) return;
+
+
+  document.getElementById("tradeTitle").textContent =
+    selectedStock.name;
+
+
+  document.getElementById("tradePrice").textContent =
+    "현재 가격: " + money(selectedStock.price);
+
+
+  document.getElementById("quantity").value = 1;
+
+  document.getElementById("tradeMessage").textContent = "";
+
+
+  showPage("trade");
+
+};
+
+
+// ======================================
+// 11. 주식 매수 및 매도
+// ======================================
+
+async function trade(type){
+
+  const quantity = Number(
+    document.getElementById("quantity").value
+  );
+
+  const message = document.getElementById("tradeMessage");
+
+
+  if(!Number.isSafeInteger(quantity) ||
+     quantity <= 0 ||
+     quantity > 1000000){
+
+    message.textContent = "올바른 수량을 입력해주세요.";
+
+    return;
+
+  }
+
+
+  if(!selectedStock){
+
+    message.textContent = "종목을 선택해주세요.";
+
+    return;
+
+  }
+
+
+  const stock = selectedStock;
+
+  const ref = userRef();
+
+
+  try{
+
+    await runTransaction(db, async transaction => {
+
+      const snap = await transaction.get(ref);
+
+      if(!snap.exists()){
+
+        throw new Error("사용자 정보가 없습니다.");
+
+      }
+
+
+      const data = snap.data();
+
+      const portfolio = {
+
+        ...(data.portfolio || {})
+
+      };
+
+
+      const owned = portfolio[stock.id] || 0;
+
+      let cash = data.cash;
+
+
+      const cost = quantity * stock.price;
+
+
+      if(!Number.isSafeInteger(cost)){
+
+        throw new Error("거래 금액이 너무 큽니다.");
+
+      }
+
+
+      if(type === "buy"){
+
+        if(cash < cost){
+
+          throw new Error("보유 현금이 부족합니다.");
+
+        }
+
+
+        cash -= cost;
+
+        portfolio[stock.id] = owned + quantity;
+
+      }else{
+
+        if(owned < quantity){
+
+          throw new Error("보유 주식 수량이 부족합니다.");
+
+        }
+
+
+        cash += cost;
+
+        portfolio[stock.id] = owned - quantity;
+
+
+        if(portfolio[stock.id] === 0){
+
+          delete portfolio[stock.id];
+
+        }
+
+      }
+
+
+      const value = stocks.reduce((sum, s) => {
+
+        return sum + (portfolio[s.id] || 0) * s.price;
+
+      }, 0);
+
+
+      transaction.update(ref, {
+
+        cash: cash,
+
+        portfolio: portfolio,
+
+        totalAsset: cash + value,
+
+        tradeCount: (data.tradeCount || 0) + 1
+
+      });
+
+    });
+
+
+    await loadUser();
+
+    render();
+
+
+    message.textContent =
+      type === "buy"
+        ? "매수가 완료되었습니다."
+        : "매도가 완료되었습니다.";
+
+
+  }catch(error){
+
+    console.error(error);
+
+    message.textContent =
+      "거래 실패: " + error.message;
+
+  }
+
+}
+
+
+window.buyStock = () => trade("buy");
+
+window.sellStock = () => trade("sell");
+
+
+// ======================================
+// 12. 전체 참가자 순위
+// ======================================
+
+async function loadRanking(){
+
+  const area = document.getElementById("rankingList");
+
+  area.textContent = "불러오는 중...";
+
+
+  try{
+
+    const snap = await getDocs(
+      collection(db, "mojusik_users")
+    );
+
+
+    const rows = snap.docs.map(d => {
+
+      const data = d.data();
+
+      const portfolio = data.portfolio || {};
+
+
+      const currentStockValue = stocks.reduce((sum, stock) => {
+
+        return sum +
+          (portfolio[stock.id] || 0) * stock.price;
+
+      }, 0);
+
+
+      return {
+
+        nickname: data.nickname || "이름 없음",
+
+        totalAsset:
+          (data.cash || 0) + currentStockValue
+
+      };
+
+    });
+
+
+    rows.sort((a,b) => {
+
+      return b.totalAsset - a.totalAsset;
+
+    });
+
+
+    area.innerHTML = `
+
+      <table>
+
+        <tr>
+          <th>순위</th>
+          <th>닉네임</th>
+          <th>총자산</th>
+        </tr>
+
+        ${rows.map((row, index) => `
+
+          <tr>
+
+            <td>${index + 1}</td>
+
+            <td>${escapeHTML(row.nickname)}</td>
+
+            <td>${money(row.totalAsset)}</td>
+
+          </tr>
+
+        `).join("")}
+
+      </table>
+
+    `;
+
+
+  }catch(error){
+
+    console.error(error);
+
+    area.textContent =
+      "순위 조회 실패: " + error.message;
+
+  }
+
+}
+
+
+// ======================================
+// 13. 랜덤 주가 변동 폭
+// ======================================
+
+function randomPriceChange(){
+
+  const ranges = [
+
+    {min:1, max:5, weight:60},
+
+    {min:6, max:15, weight:25},
+
+    {min:16, max:30, weight:11},
+
+    {min:31, max:50, weight:4}
+
+  ];
+
+
+  const totalWeight = ranges.reduce((sum, range) => {
+
+    return sum + range.weight;
+
+  }, 0);
+
+
+  let random = Math.random() * totalWeight;
+
+  let selected = ranges[0];
+
+
+  for(const range of ranges){
+
+    random -= range.weight;
+
+    if(random < 0){
+
+      selected = range;
+
+      break;
+
+    }
+
+  }
+
+
+  const magnitude =
+
+    Math.floor(
+      Math.random() * (selected.max - selected.min + 1)
+    ) + selected.min;
+
+
+  const direction =
+
+    Math.random() < 0.5 ? -1 : 1;
+
+
+  return direction * magnitude;
+
+}
+
+
+// ======================================
+// 14. 10초마다 주가 변경
+// ======================================
+
+async function changeStockPrices(){
+
+  if(isPriceUpdating) return;
+
+  if(!user || stocks.length === 0) return;
+
+
+  isPriceUpdating = true;
+
+
+  document.getElementById("priceStatus").textContent =
+    "주가를 갱신하고 있습니다...";
+
+
+  try{
+
+    for(const stock of stocks){
+
+      const rate = randomPriceChange() / 100;
+
+      const oldPrice = stock.price;
+
+
+      const newPrice = Math.max(
+
+        100,
+
+        Math.round(oldPrice * (1 + rate))
+
+      );
+
+
+      await updateDoc(
+
+        doc(db, "stocks", stock.id),
+
+        {
+
+          price: newPrice,
+
+          change: newPrice - oldPrice
+
+        }
+
+      );
+
+    }
+
+
+    await loadStocks();
+
+    await loadUser();
+
+    render();
+
+
+    document.getElementById("priceStatus").textContent =
+      "주가가 갱신되었습니다. 다음 갱신은 약 10초 후입니다.";
+
+
+  }catch(error){
+
+    console.error("주가 변경 실패:", error);
+
+
+    document.getElementById("priceStatus").textContent =
+      "주가 갱신 실패: " + error.message;
+
+  }finally{
+
+    isPriceUpdating = false;
+
+  }
+
+}
+
 </script>
+
 </body>
 </html>
